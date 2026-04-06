@@ -1,10 +1,12 @@
+import datetime
 import uuid
 from sqlalchemy.dialects.sqlite import BLOB
 from app.database import Base
 from enum import Enum
-from sqlalchemy import Column, String, Enum as SAEnum
+from sqlalchemy import Column, String, Enum as SAEnum, DateTime
 from pydantic import BaseModel, model_validator
 from typing import Optional, List
+from datetime import datetime, timezone
 
 
 class Gender(str, Enum):
@@ -28,6 +30,17 @@ class UserModel(Base):
     gender = Column(SAEnum(Gender), nullable=False)
     roles = Column(String, nullable=False)
     password = Column(String, nullable=False)
+
+class RefreshToken(Base):
+    __tablename__ = "refresh_tokens"
+
+    token = Column(String, primary_key=True)
+    user_id = Column(String, nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+
+    @property
+    def is_expired(self):
+        return datetime.now(timezone.utc) > self.expires_at
 
 #pydantic
 
