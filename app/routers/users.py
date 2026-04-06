@@ -11,7 +11,7 @@ from app.auth.hashing import hash_password
 
 
 
-router = APIRouter(prefix="api/V1/users", tags=["users"])
+router = APIRouter(prefix="/api/V1/users", tags=["users"])
 
 
 @router.get("/github/all")

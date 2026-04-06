@@ -1,14 +1,11 @@
-import asyncio
+
 import uuid
 from contextlib import asynccontextmanager
-from typing import List
+from fastapi import FastAPI
 
-import httpx
-from fastapi import FastAPI, HTTPException, Depends
-from sqlalchemy.orm import Session
-
-from database import engine, get_db, SessionLocal
-from models import Base, UserModel, UserResponse, UserCreate, Gender, Role
+from app.database import engine, get_db, SessionLocal
+from app.models import Base, UserModel, UserResponse, UserCreate, Gender, Role
+from app.routers import users
 
 
 @asynccontextmanager
@@ -42,7 +39,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
-
+app.include_router(users.router)
 
 @app.get("/")
 async def root():
