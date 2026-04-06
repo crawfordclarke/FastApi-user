@@ -5,7 +5,8 @@ from fastapi import FastAPI
 
 from app.database import engine, get_db, SessionLocal
 from app.models import Base, UserModel, UserResponse, UserCreate, Gender, Role
-from app.routers import users
+from app.routers import users, auth
+
 
 
 @asynccontextmanager
@@ -40,6 +41,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(users.router)
+app.include_router(auth.router)
 
 @app.get("/")
 async def root():
