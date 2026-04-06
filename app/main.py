@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from app.database import engine, get_db, SessionLocal
 from app.models import Base, UserModel, UserResponse, UserCreate, Gender, Role
 from app.routers import users, auth
-
+from app.auth.hashing import hash_password
 
 
 @asynccontextmanager
@@ -22,18 +22,20 @@ async def lifespan(app: FastAPI):
                     first_name="Jamila",
                     last_name="Ahmed",
                     gender=Gender.female,
-                    roles="student"
+                    roles="student",
+                    password=hash_password("password123")
                 ),
                 UserModel(
                     id=uuid.uuid4().bytes,
                     first_name="Alex",
                     last_name="Ahmed",
                     gender=Gender.male,
-                    roles="admin,user"
+                    roles="admin,user",
+                    password=hash_password("password123")
                 )
             ])
             db.commit()
-            print("✅ Database seeded")
+            print(" Database seeded")
     finally:
         db.close()
     yield
