@@ -1,0 +1,48 @@
+#
+#
+# from typing import List
+# from uuid import UUID
+# from starlette import status
+# from models import User, Gender, Role
+# from fastapi import Query, Depends, HTTPException
+#
+#
+# db: List[User] = [
+#     User(id=UUID("62dfcdf4-c67c-4ea5-95fb-71f1797489bc"),
+#          first_name="Jamila"
+#          , last_name="Ahmed",
+#          gender=Gender.female,
+#          roles=[Role.student]
+#          ),
+#     User(id=UUID("44042c2d-7bc4-4345-929b-6ba9c4944736"),
+#          first_name="alex",
+#          last_name="Ahmed",
+#          gender=Gender.male,
+#          roles=[Role.admin, Role.user])
+# ]
+#
+# class Pagination:
+#     def __init__(
+#             self,
+#             skip: int = Query(default=0, ge=0),
+#             limit: int = Query(default=10, ge=1, le=100),
+#                  ):
+#
+#         self.skip = skip
+#         self.limit = limit
+#
+#
+# def get_db() -> List[User]:
+#     return db
+#
+# def get_user_by_id(user_id: UUID, db: List[User] = Depends(get_db)) -> User:
+#     for user in db:
+#         if user.id == user_id:
+#             return user
+#     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+#
+
+
+
+
+                                            "
