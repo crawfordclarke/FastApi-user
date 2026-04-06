@@ -3,6 +3,7 @@ name = "amigoscodeproj"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
+    "bcrypt==4.0.1",
     "fastapi>=0.135.3",
     "httpx>=0.28.1",
     "passlib[bcrypt]>=1.7.4",

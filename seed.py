@@ -1,6 +1,7 @@
 from app.database import SessionLocal, engine
 from app.models import Base, Gender, UserModel
 import uuid
+from app.auth.hashing import hash_password
 
 Base.metadata.create_all(bind=engine)
 
@@ -14,14 +15,16 @@ def seed():
                 first_name="Jamila",
                 last_name="Ahmed",
                 gender=Gender.female,
-                roles="student"
+                roles="student",
+                password =hash_password("password123")
             ),
             UserModel(
                 id=uuid.uuid4().bytes,
                 first_name="Alex",
                 last_name="Ahmed",
                 gender=Gender.male,
-                roles="admin,user"
+                roles="admin,user",
+                password=hash_password("password123")
             )
         ]
         db.add_all(users)
