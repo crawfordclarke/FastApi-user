@@ -47,7 +47,7 @@ def login(credentials: LoginRequest, db: Session = Depends(get_db)):
     db.add(RefreshToken(
         token=refresh_token,
         user_id=user_id,
-        expires_at=datetime.now(tz=timezone.utc) + timedelta(hours=24)
+        expires_at=datetime.now(tz=timezone.utc) + timedelta(days=7)
     ))
     db.commit()
     return TokenResponse(access_token=access_token, refresh_token=refresh_token)

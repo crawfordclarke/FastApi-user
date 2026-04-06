@@ -40,6 +40,7 @@ async def register_user(user: UserCreate, db: Session = Depends(get_db)):
     db_user = UserModel(
         first_name=user.first_name,
         last_name=user.last_name,
+        password=hash_password(user.password),
         gender=user.gender,
         roles=",".join([r.value for r in user.roles])
         )
